@@ -11,7 +11,7 @@ export const LOJA = {
   freteGratisAcima: 0,
   parcelasSemJuros: 6,
   whatsapp: '', // coloque aqui o número com DDD, ex: '5511999999999'
-  email: 'contato@hyperex.com.br',
+  email: 'brayandiasdeoliveira350@gmail.com',
 };
 
 export const CATEGORIAS = {

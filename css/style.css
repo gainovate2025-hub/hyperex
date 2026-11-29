@@ -492,3 +492,4 @@ input, select, textarea { font: inherit; color: inherit; }
   .produto, .carrinho-pagina, .texto-legal { grid-template-columns: minmax(0, 1fr); }
 }
 .medidas { table-layout: fixed; }
+.rodape a { overflow-wrap: anywhere; }
