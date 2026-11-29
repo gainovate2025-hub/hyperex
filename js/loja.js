@@ -73,6 +73,49 @@ export async function catalogo() {
 // O carrinho fica guardado no próprio navegador (localStorage).
 // É um "cookie essencial": sem ele o carrinho esqueceria tudo.
 const CHAVE_CARRINHO = 'hx_carrinho';
+
+// ------------------------------------------------------------ oferta de 1ª compra
+// Na PRIMEIRA compra, a pessoa escolhe: com ou sem o perfume árabe Asad.
+// Pra mudar o preço do perfume, é só trocar o "preco" aqui embaixo.
+export const PERFUME = {
+  id: 'perfume-asad',
+  nome: 'Perfume Árabe Asad',
+  categoria: 'unissex',
+  tipo: 'perfume',
+  preco: 68,
+  imagem: 'img/perfume-asad.jpg',
+  tamanhos: ['Único'],
+};
+const CHAVE_PERFUME = 'hx_perfume';      // 'com' ou 'sem'
+const CHAVE_JA_COMPROU = 'hx_ja_comprou'; // marcar quando o 1º pedido for pago
+export const oferta = {
+  primeiraCompra: () => !localStorage.getItem(CHAVE_JA_COMPROU),
+  escolha: () => localStorage.getItem(CHAVE_PERFUME) || '',
+  escolher(valor) {
+    localStorage.setItem(CHAVE_PERFUME, valor);
+    const itens = carrinho.ler().filter((i) => i.id !== PERFUME.id);
+    if (valor === 'com') itens.push({ id: PERFUME.id, tamanho: 'Único', qtd: 1 });
+    carrinho.salvar(itens);
+  },
+};
+
+export function htmlOfertaPerfume(temRoupa) {
+  if (!oferta.primeiraCompra() || !temRoupa) return '';
+  const e = oferta.escolha();
+  return `<div class="oferta-perfume" data-oferta>
+    <img src="${PERFUME.imagem}" alt="Perfume Árabe Asad, frasco preto e dourado" loading="lazy">
+    <div class="oferta-perfume__texto">
+      <span class="mono">Só na sua 1ª compra</span>
+      <strong class="largo">Perfume Árabe Asad</strong>
+      <small>Frasco preto e dourado. Amadeirado e especiado, com fundo de baunilha e âmbar.</small>
+    </div>
+    <div class="oferta-perfume__opcoes" role="radiogroup" aria-label="Perfume na primeira compra">
+      <button role="radio" data-perfume="com" aria-checked="${e === 'com'}">Com perfume <b>+ ${real(PERFUME.preco)}</b></button>
+      <button role="radio" data-perfume="sem" aria-checked="${e === 'sem'}">Sem perfume</button>
+    </div>
+  </div>`;
+}
+
 export const carrinho = {
   ler() {
     try { const c = JSON.parse(localStorage.getItem(CHAVE_CARRINHO) || '[]'); return Array.isArray(c) ? c : []; }
@@ -91,6 +134,10 @@ export const carrinho = {
   },
   mudar(id, tamanho, qtd) {
     let itens = this.ler();
+    if (id === PERFUME.id) { // perfume da oferta: no máximo 1, e "remover" = escolher sem
+      if (qtd <= 0) return oferta.escolher('sem');
+      qtd = 1;
+    }
     if (qtd <= 0) itens = itens.filter((i) => !(i.id === id && i.tamanho === tamanho));
     else { const i = itens.find((i) => i.id === id && i.tamanho === tamanho); if (i) i.qtd = Math.min(10, qtd); }
     this.salvar(itens);
@@ -98,7 +145,7 @@ export const carrinho = {
   quantidade() { return this.ler().reduce((s, i) => s + i.qtd, 0); },
   // Junta o carrinho com os dados do catálogo (preço sempre vem do catálogo)
   async detalhado() {
-    const cat = await catalogo();
+    const cat = [...(await catalogo()), PERFUME];
     const linhas = this.ler()
       .map((i) => ({ ...i, produto: cat.find((p) => p.id === i.id) }))
       .filter((i) => i.produto);
@@ -256,7 +303,8 @@ function montarGaveta() {
     g.querySelector('[data-itens]').innerHTML = linhas.length
       ? linhas.map(htmlItem).join('')
       : `<div class="vazio"><div class="largo">Vazia.</div><p class="mono">Sua sacola está esperando.</p><a class="btn" href="loja.html">Ver produtos <span class="seta">→</span></a></div>`;
-    g.querySelector('[data-pe]').innerHTML = linhas.length ? `${htmlFrete(subtotal)}
+    const temRoupa = linhas.some((i) => i.produto.id !== PERFUME.id);
+    g.querySelector('[data-pe]').innerHTML = linhas.length ? `${htmlOfertaPerfume(temRoupa)}${htmlFrete(subtotal)}
       <div class="linha-total linha-total--forte"><span>Subtotal</span><span>${real(subtotal)}</span></div>
       <a class="btn btn--cheio" href="carrinho.html">Ver sacola e finalizar <span class="seta">→</span></a>` : '';
   };
@@ -275,12 +323,14 @@ export function htmlFrete(subtotal) {
 
 export function htmlItem(i) {
   const p = i.produto;
-  return `<div class="item-carrinho" data-id="${esc(p.id)}" data-tam="${esc(i.tamanho)}">
-    <a class="item-carrinho__foto" href="produto.html?id=${encodeURIComponent(p.id)}"><img src="${esc(foto(p))}" alt="${esc(p.nome)}" loading="lazy"></a>
+  const ehPerfume = p.id === PERFUME.id;
+  const fotoHtml = `<img src="${esc(foto(p))}" alt="${esc(p.nome)}" loading="lazy">`;
+  return `<div class="item-carrinho${ehPerfume ? ' item-carrinho--perfume' : ''}" data-id="${esc(p.id)}" data-tam="${esc(i.tamanho)}">
+    ${ehPerfume ? `<span class="item-carrinho__foto">${fotoHtml}</span>` : `<a class="item-carrinho__foto" href="produto.html?id=${encodeURIComponent(p.id)}">${fotoHtml}</a>`}
     <div>
       <div class="item-carrinho__nome">${esc(p.nome)}</div>
-      <div class="mono" style="color:var(--cinza);margin-top:4px">Tam: ${esc(i.tamanho || 'Único')}</div>
-      <div class="quantidade"><button data-menos aria-label="Diminuir">−</button><output>${i.qtd}</output><button data-mais aria-label="Aumentar">+</button></div>
+      <div class="mono" style="color:var(--cinza);margin-top:4px">${ehPerfume ? 'Oferta da 1ª compra' : 'Tam: ' + esc(i.tamanho || 'Único')}</div>
+      ${ehPerfume ? '' : `<div class="quantidade"><button data-menos aria-label="Diminuir">−</button><output>${i.qtd}</output><button data-mais aria-label="Aumentar">+</button></div>`}
     </div>
     <div class="item-carrinho__lado"><span>${real(p.preco * i.qtd)}</span><button class="link-remover" data-remover>Remover</button></div>
   </div>`;
@@ -397,6 +447,18 @@ export async function iniciar() {
     carrinho.adicionar(b.dataset.rapido, b.dataset.tam, 1);
     aviso('Adicionado à sacola');
     document.dispatchEvent(new CustomEvent('abrir-carrinho'));
+  });
+  // botões "Com perfume" / "Sem perfume" (gaveta e página da sacola)
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-perfume]');
+    if (!b) return;
+    oferta.escolher(b.dataset.perfume);
+    aviso(b.dataset.perfume === 'com' ? 'Perfume Asad adicionado' : 'Ok, sem perfume');
+  });
+  // se a sacola ficar só com o perfume, ele sai também
+  document.addEventListener('carrinho', () => {
+    const itens = carrinho.ler();
+    if (itens.length && itens.every((i) => i.id === PERFUME.id)) carrinho.salvar([]);
   });
   bannerCookies();
   return cat;

@@ -493,3 +493,28 @@ input, select, textarea { font: inherit; color: inherit; }
 }
 .medidas { table-layout: fixed; }
 .rodape a { overflow-wrap: anywhere; }
+
+/* ---------- oferta da 1ª compra: perfume árabe Asad ---------- */
+.oferta-perfume {
+  display: grid; grid-template-columns: 76px 1fr; gap: 0 14px;
+  border: var(--linha); background: var(--preto); color: var(--branco);
+}
+.oferta-perfume img { grid-row: span 1; width: 76px; height: 100%; min-height: 96px; object-fit: cover; }
+.oferta-perfume__texto { padding: 12px 12px 12px 0; display: grid; gap: 4px; align-content: center; }
+.oferta-perfume__texto .mono { color: var(--ouro); }
+.oferta-perfume__texto .largo { font-size: 24px; line-height: 1; }
+.oferta-perfume__texto small { color: #bdbdbd; font-size: 12px; line-height: 1.35; }
+.oferta-perfume__opcoes { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid #333; }
+.oferta-perfume__opcoes button {
+  height: 46px; font-family: var(--mono); font-size: 12px; text-transform: uppercase; color: var(--branco);
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+}
+.oferta-perfume__opcoes button + button { border-left: 1px solid #333; }
+.oferta-perfume__opcoes button:hover { background: #1c1c1c; }
+.oferta-perfume__opcoes button b { color: var(--ouro); font-weight: 500; }
+.oferta-perfume__opcoes button[aria-checked="true"] { background: var(--ouro); color: var(--preto); }
+.oferta-perfume__opcoes button[aria-checked="true"] b { color: var(--preto); }
+.oferta-perfume__opcoes button[aria-checked="true"]::before { content: '✓'; }
+.oferta-perfume--alerta { animation: chacoalha .5s; outline: 3px solid var(--ouro); outline-offset: 2px; }
+@keyframes chacoalha { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+.item-carrinho--perfume .item-carrinho__foto img { object-fit: cover; padding: 0; mix-blend-mode: normal; }
