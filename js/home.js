@@ -46,6 +46,3 @@ document.querySelector('[data-destaques]').innerHTML = destaques.map(htmlCartao)
 const tenis = [...cat.filter((p) => p.tipo === 'tenis' && p.marca), ...cat.filter((p) => p.tipo === 'tenis' && !p.marca), ...cat.filter((p) => p.tipo === 'sapatos')].slice(0, 8);
 document.querySelector('[data-tenis]').innerHTML = tenis.map(htmlCartao).join('') || vazio;
 
-// vídeo da capa: quem pediu "menos movimento" no celular/computador vê só a imagem parada
-const video = document.querySelector('[data-video-capa]');
-if (video && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { video.removeAttribute('autoplay'); video.pause(); }
