@@ -518,3 +518,17 @@ input, select, textarea { font: inherit; color: inherit; }
 .oferta-perfume--alerta { animation: chacoalha .5s; outline: 3px solid var(--ouro); outline-offset: 2px; }
 @keyframes chacoalha { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
 .item-carrinho--perfume .item-carrinho__foto img { object-fit: cover; padding: 0; mix-blend-mode: normal; }
+
+/* ---------- vídeo curto na capa ---------- */
+.capa__video { position: relative; background: var(--preto); aspect-ratio: 9 / 16; max-height: 86vh; overflow: hidden; }
+.capa__video video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.capa__video-link {
+  position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%);
+  background: var(--branco); color: var(--preto); padding: 10px 16px; white-space: nowrap;
+}
+.capa__video-link:hover { background: var(--ouro); }
+@media (max-width: 1080px) { .capa__video { max-height: 78vh; } }
+@media (max-width: 820px) {
+  .capa__grade { display: flex; flex-direction: column; }
+  .capa__video { order: -1; width: 100%; max-height: none; aspect-ratio: 3 / 4; border-bottom: var(--linha); }
+}

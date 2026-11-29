@@ -26,7 +26,8 @@ if (TEMA_NATAL && natal.length) {
 
 // 4 fotos na capa: prioriza os marcados como destaque
 const ordenados = [...cat].sort((a, b) => (b.destaque === true) - (a.destaque === true));
-document.querySelector('[data-capa-fotos]').innerHTML = ordenados.slice(0, 4).map((p, i) =>
+const capaFotos = document.querySelector('[data-capa-fotos]');
+if (capaFotos) capaFotos.innerHTML = ordenados.slice(0, 4).map((p, i) =>
   `<a href="produto.html?id=${encodeURIComponent(p.id)}"><img src="${esc(foto(p))}" alt="${esc(p.nome)}"><span class="mono">${String(i + 1).padStart(2, '0')}</span></a>`
 ).join('') || '<div style="grid-column:1/-1;background:var(--papel);display:grid;place-items:center" class="mono">Em breve</div>';
 
@@ -44,3 +45,7 @@ document.querySelector('[data-destaques]').innerHTML = destaques.map(htmlCartao)
 
 const tenis = [...cat.filter((p) => p.tipo === 'tenis' && p.marca), ...cat.filter((p) => p.tipo === 'tenis' && !p.marca), ...cat.filter((p) => p.tipo === 'sapatos')].slice(0, 8);
 document.querySelector('[data-tenis]').innerHTML = tenis.map(htmlCartao).join('') || vazio;
+
+// vídeo da capa: quem pediu "menos movimento" no celular/computador vê só a imagem parada
+const video = document.querySelector('[data-video-capa]');
+if (video && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { video.removeAttribute('autoplay'); video.pause(); }
