@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a0a0a">
+<title>HYPEREX — Preto. Branco. Sem ruído.</title>
+<meta name="description" content="HYPEREX: roupas femininas e masculinas, calças, blusas e tênis. Frete zero pra qualquer CEP do Brasil e troca em 30 dias.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="img/icone.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <section class="capa">
+    <h1 class="capa__marca">Hyperex</h1>
+    <div class="capa__grade">
+      <div class="capa__bloco">
+        <span class="mono">Coleção 01 — Verão 26/27</span>
+        <p class="largo capa__frase">Preto. Branco.<br>Sem ruído.</p>
+        <p>Peças que não pedem atenção — e por isso recebem. Feminino, masculino e tênis escolhidos a dedo.</p>
+        <div><a class="btn" href="loja.html">Ver coleção <span class="seta">→</span></a></div>
+      </div>
+      <ul class="capa__indice">
+        <li><a href="loja.html?cat=feminino"><span class="mono">01</span><span class="largo">Feminino</span><span class="mono" data-conta="feminino"></span></a></li>
+        <li><a href="loja.html?cat=masculino"><span class="mono">02</span><span class="largo">Masculino</span><span class="mono" data-conta="masculino"></span></a></li>
+        <li><a href="loja.html?tipo=blusas"><span class="mono">03</span><span class="largo">Blusas</span><span class="mono" data-conta-tipo="blusas"></span></a></li>
+        <li><a href="loja.html?tipo=calcas"><span class="mono">04</span><span class="largo">Calças</span><span class="mono" data-conta-tipo="calcas"></span></a></li>
+        <li><a href="loja.html?col=old-money"><span class="mono">05</span><span class="largo">Old Money</span><span class="mono" data-conta-col="old-money"></span></a></li>
+        <li><a href="loja.html?col=street"><span class="mono">06</span><span class="largo">Streetwear</span><span class="mono" data-conta-col="street"></span></a></li>
+        <li><a href="loja.html?tipo=tenis"><span class="mono">07</span><span class="largo">Tênis</span><span class="mono" data-conta-tipo="tenis"></span></a></li>
+      </ul>
+      <div class="capa__fotos" data-capa-fotos></div>
+    </div>
+  </section>
+
+  <!-- ATUALIZAÇÃO DE NATAL: só aparece com o tema de Natal ligado -->
+  <section class="natal-capa" data-natal hidden>
+    <div class="neve" aria-hidden="true"></div>
+    <div class="natal-capa__texto">
+      <span class="mono">Edição limitada — Natal & Réveillon 26/27</span>
+      <h2 class="largo natal-capa__titulo">Fim de ano<br><em>em cor.</em></h2>
+      <p>Por um mês a HYPEREX sai do preto e branco: vermelho pra ceia, verde pra família, branco pra virada.</p>
+      <div class="natal-capa__cores" aria-label="Cores da coleção"><span style="background:#b3121b"></span><span style="background:#0f3b2c"></span><span style="background:#fafafa"></span><span style="background:#c9a227"></span></div>
+      <div><a class="btn" href="loja.html?col=natal">Ver coleção de Natal <span class="seta">→</span></a></div>
+    </div>
+    <div class="natal-capa__fotos" data-natal-fotos></div>
+  </section>
+
+  <section class="colecao-faixa">
+    <a class="cor-oldmoney" href="loja.html?col=old-money"><span class="mono">Coleção</span><div><div class="largo">Old Money</div><p>Alfaiataria, tricô, linho e mocassim. Elegância silenciosa.</p></div><span class="seta-grande">Entrar →</span></a>
+    <a class="cor-street" href="loja.html?col=street"><span class="mono">Coleção</span><div><div class="largo">Streetwear</div><p>Oversized, cargo, baggy e corta-vento.</p></div><span class="seta-grande">Entrar →</span></a>
+    <a class="cor-marcas" href="loja.html?col=marcas"><span class="mono">Tênis & calçados</span><div><div class="largo">Marcas</div><p>Nike, Adidas, Lacoste, New Balance, Vans, Melissa.</p></div><span class="seta-grande">Entrar →</span></a>
+  </section>
+
+  <section class="secao">
+    <div class="secao__topo">
+      <h2 class="largo">Em alta</h2>
+      <span class="mono"><a href="loja.html">Ver tudo →</a></span>
+    </div>
+    <div class="grade" data-destaques></div>
+  </section>
+
+  <section class="manifesto">
+    <div><span class="mono">Manifesto</span></div>
+    <div><blockquote class="largo">A gente tira a cor pra sobrar o que importa: corte, tecido e atitude.</blockquote></div>
+  </section>
+
+  <section class="pilares">
+    <div><span class="mono">01 / Entrega</span><h3 class="largo">Frete zero</h3><p>Uma camiseta ou dez: a entrega é por nossa conta, em qualquer CEP do Brasil. Sem valor mínimo, sem letra miúda.</p></div>
+    <div><span class="mono">02 / Troca</span><h3 class="largo">30 dias</h3><p>Não serviu? A primeira troca é por nossa conta.</p></div>
+    <div><span class="mono">03 / Segurança</span><h3 class="largo">Compra protegida</h3><p>Site com HTTPS, dados criptografados e LGPD. <a href="seguranca.html" style="text-decoration:underline">Ver como</a>.</p></div>
+  </section>
+
+  <section class="secao">
+    <div class="secao__topo">
+      <h2 class="largo">Tênis & calçados</h2>
+      <span class="mono"><a href="loja.html?tipo=tenis">Ver todos →</a></span>
+    </div>
+    <div class="grade" data-tenis></div>
+  </section>
+</main>
+<script type="module" src="js/home.js"></script>
+</body>
+</html>

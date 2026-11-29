@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a0a0a">
+<title>Loja — HYPEREX</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="img/icone.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <div class="lista__cabeca">
+    <div>
+      <span class="mono" data-trilha>Loja</span>
+      <h1 class="largo" data-titulo>Tudo</h1>
+      <p class="lista__frase" data-frase></p>
+    </div>
+    <div class="campo" style="min-width:min(360px,100%)">
+      <label class="mono" for="busca">Buscar</label>
+      <input id="busca" type="search" placeholder="calça cargo, tênis branco..." autocomplete="off">
+    </div>
+  </div>
+  <div class="lista__corpo">
+    <aside class="filtros" data-filtros aria-label="Filtros">
+      <fieldset><legend class="mono">Coleção</legend><div data-f="col"></div></fieldset>
+      <fieldset><legend class="mono">Para</legend><div data-f="cat"></div></fieldset>
+      <fieldset><legend class="mono">Tipo</legend><div data-f="tipo"></div></fieldset>
+      <fieldset><legend class="mono">Marca</legend><div data-f="marca"></div></fieldset>
+      <fieldset><legend class="mono">Tamanho</legend><div data-f="tam"></div></fieldset>
+      <fieldset><legend class="mono">Preço</legend><div data-f="preco"></div></fieldset>
+      <button class="link-remover" data-limpar>Limpar filtros</button>
+    </aside>
+    <div>
+      <div class="barra-lista">
+        <button class="chip btn-filtros" data-abrir-filtros aria-expanded="false">Filtros</button>
+        <span class="mono" data-total>—</span>
+        <label><span class="so-leitor">Ordenar</span>
+          <select class="seletor" data-ordem>
+            <option value="relevancia">Relevância</option>
+            <option value="novos">Mais novos</option>
+            <option value="menor">Menor preço</option>
+            <option value="maior">Maior preço</option>
+          </select>
+        </label>
+      </div>
+      <div class="grade" data-grade></div>
+    </div>
+  </div>
+</main>
+<script type="module" src="js/lista.js"></script>
+</body>
+</html>
