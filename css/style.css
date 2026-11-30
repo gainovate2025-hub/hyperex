@@ -582,3 +582,19 @@ input, select, textarea { font: inherit; color: inherit; }
 
 /* atributo hidden sempre esconde, mesmo com display definido na classe */
 [hidden] { display: none !important; }
+
+/* ---------- botão de WhatsApp ---------- */
+.whats {
+  position: fixed; right: var(--borda-tela); bottom: var(--borda-tela); z-index: 55;
+  display: flex; align-items: center; gap: 8px; height: 52px; padding: 0 18px 0 14px;
+  background: var(--preto); color: var(--branco); border: 1px solid var(--preto);
+  box-shadow: 4px 4px 0 var(--ouro); transition: transform .15s, box-shadow .15s;
+}
+.whats svg { width: 24px; height: 24px; color: #25d366; }
+.whats .mono { font-size: 12px; }
+.whats:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ouro); }
+.link-whats { display: inline-block; margin: -6px 0 14px; color: #1d6b35; text-decoration: underline; text-underline-offset: 3px; font-size: 11px; }
+@media (max-width: 820px) {
+  .whats { height: 48px; padding: 0 12px; right: 14px; bottom: 14px; }
+  .whats .mono { display: none; }
+}

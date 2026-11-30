@@ -1,12 +1,13 @@
 // Página de volta do Mercado Pago: mostra se o pedido foi pago.
 // O status vem do servidor de checkout (que confere direto no Mercado Pago),
 // nunca só do endereço da página — assim ninguém "finge" um pagamento.
-import { iniciar, LOJA, real, esc, carrinho } from './loja.js';
+import { iniciar, LOJA, real, esc, carrinho, linkWhats } from './loja.js';
 
 await iniciar();
 const q = new URLSearchParams(location.search);
 const id = q.get('external_reference') || sessionStorage.getItem('hx_ultimo_pedido') || '';
 const $ = (s) => document.querySelector(s);
+$('[data-whats]').href = linkWhats(id ? `Olá! Tenho uma dúvida sobre o meu pedido ${id}.` : undefined);
 
 const TEXTOS = {
   pago: ['Pedido confirmado.', 'Pagamento aprovado! Você vai receber as atualizações da entrega no seu WhatsApp e e-mail.'],

@@ -1,5 +1,5 @@
 // Página de um produto: foto grande, tamanhos, quantidade e "adicionar à sacola"
-import { catalogoTodos, iniciar, carrinho, aviso, esc, real, foto, numero, htmlCartao, CATEGORIAS, TIPOS, COLECOES, LOJA } from './loja.js';
+import { linkWhats, catalogoTodos, iniciar, carrinho, aviso, esc, real, foto, numero, htmlCartao, CATEGORIAS, TIPOS, COLECOES, LOJA } from './loja.js';
 
 // Tabelas de medidas (em centímetros) — mostradas conforme o tipo da peça
 const T = (cab, linhas) => `<table class="medidas"><tr>${cab.map((c) => `<th>${c}</th>`).join('')}</tr>${linhas.map((l) => `<tr>${l.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')}</table>`;
@@ -54,6 +54,7 @@ if (!p) {
           ${tams.map((t) => `<button class="chip" data-tam="${esc(t)}" aria-pressed="${t === tamanho}">${esc(t)}</button>`).join('')}
         </div>
         <div class="aviso-tamanho mono" data-aviso></div>
+        ${LOJA.whatsapp ? `<a class="link-whats mono" href="${esc(linkWhats('Olá! Qual tamanho você me indica para: ' + p.nome + '?'))}" target="_blank" rel="noopener noreferrer">Dúvida no tamanho? Chama no WhatsApp →</a>` : ''}
         <div class="comprar-linha">
           <div class="quantidade"><button data-menos aria-label="Diminuir">−</button><output data-qtd>1</output><button data-mais aria-label="Aumentar">+</button></div>
           <button class="btn" data-comprar>Adicionar à sacola <span class="seta">→</span></button>

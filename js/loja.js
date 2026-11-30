@@ -10,7 +10,8 @@ export const LOJA = {
   freteGratis: true, // frete grátis em TODA a loja, sem valor mínimo
   freteGratisAcima: 0,
   parcelasSemJuros: 6,
-  whatsapp: '', // coloque aqui o número com DDD, ex: '5511999999999'
+  whatsapp: '5511978751958', // WhatsApp da loja pra dúvidas (55 + DDD + número)
+  whatsappTexto: '(11) 97875-1958',
   // endereço do servidor de checkout (Cloudflare). Vazio = pagamento desligado.
   checkoutApi: 'https://hyperex-checkout.hyperex.workers.dev',
   // chave PÚBLICA do Mercado Pago (pode ficar no site, não é segredo).
@@ -266,6 +267,7 @@ function montarRodape() {
       </div>
       <div><h4 class="mono">Ajuda</h4>
         <a href="trocas.html">Trocas e devoluções</a><a href="carrinho.html">Minha sacola</a>
+        ${LOJA.whatsapp ? `<a href="${linkWhats()}" target="_blank" rel="noopener noreferrer">WhatsApp ${LOJA.whatsappTexto}</a>` : ''}
         <a href="mailto:${LOJA.email}">${LOJA.email}</a>
       </div>
       <div><h4 class="mono">Legal</h4>
@@ -442,6 +444,24 @@ export function htmlCartao(p, i) {
 }
 
 // ------------------------------------------------------------ inicia tudo
+// link do WhatsApp com uma mensagem pronta
+export function linkWhats(msg = 'Olá! Vim pelo site da HYPEREX e tenho uma dúvida.') {
+  return `https://wa.me/${LOJA.whatsapp}?text=${encodeURIComponent(msg)}`;
+}
+const ICONE_WHATS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 1.9s.8 2.2.9 2.4c.1.1 1.6 2.5 4 3.5 1.5.6 2.1.7 2.8.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z"/></svg>';
+function botaoWhats() {
+  if (!LOJA.whatsapp || document.querySelector('.whats')) return;
+  const nome = document.querySelector('.produto__info h1')?.textContent;
+  const a = document.createElement('a');
+  a.className = 'whats';
+  a.href = linkWhats(nome ? `Olá! Tenho uma dúvida sobre: ${nome}` : undefined);
+  a.target = '_blank'; a.rel = 'noopener noreferrer';
+  a.setAttribute('aria-label', 'Tirar dúvida no WhatsApp');
+  a.innerHTML = ICONE_WHATS + '<span class="mono">Dúvidas?</span>';
+  document.body.append(a);
+}
+export { ICONE_WHATS };
+
 export async function iniciar() {
   if (TEMA_NATAL) document.body.classList.add('tema-natal');
   const cat = await catalogo();
@@ -471,5 +491,6 @@ export async function iniciar() {
     if (itens.length && itens.every((i) => i.id === PERFUME.id)) carrinho.salvar([]);
   });
   bannerCookies();
+  setTimeout(botaoWhats, 400); // depois que a página do produto montar o nome
   return cat;
 }
