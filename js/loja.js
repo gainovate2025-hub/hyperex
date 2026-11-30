@@ -13,6 +13,9 @@ export const LOJA = {
   whatsapp: '', // coloque aqui o número com DDD, ex: '5511999999999'
   // endereço do servidor de checkout (Cloudflare). Vazio = pagamento desligado.
   checkoutApi: 'https://hyperex-checkout.hyperex.workers.dev',
+  // chave PÚBLICA do Mercado Pago (pode ficar no site, não é segredo).
+  // Hoje: chave de TESTE. Pra vender de verdade, troque pela Public Key de produção.
+  mpPublicKey: 'APP_USR-21ee6fef-d8db-458a-9d62-5ff85e4efe2a',
   email: 'brayandiasdeoliveira350@gmail.com',
 };
 
@@ -60,15 +63,20 @@ const svgFotoVazia = 'data:image/svg+xml;utf8,' + encodeURIComponent(
 export const foto = (p) => (p && p.imagem ? p.imagem : svgFotoVazia);
 
 // ------------------------------------------------------------ catálogo
-let _catalogo = null;
-export async function catalogo() {
-  if (_catalogo) return _catalogo;
+let _todos = null;
+// todos os produtos à venda (inclui os ocultos, como o produto teste)
+export async function catalogoTodos() {
+  if (_todos) return _todos;
   try {
     const r = await fetch('data/catalogo.json', { cache: 'no-cache' });
     const todos = r.ok ? await r.json() : [];
-    _catalogo = todos.filter((p) => p.ativo !== false);
-  } catch { _catalogo = []; }
-  return _catalogo;
+    _todos = todos.filter((p) => p.ativo !== false);
+  } catch { _todos = []; }
+  return _todos;
+}
+// o que aparece na vitrine (sem os ocultos)
+export async function catalogo() {
+  return (await catalogoTodos()).filter((p) => !p.oculto);
 }
 
 // ------------------------------------------------------------ carrinho
@@ -147,7 +155,7 @@ export const carrinho = {
   quantidade() { return this.ler().reduce((s, i) => s + i.qtd, 0); },
   // Junta o carrinho com os dados do catálogo (preço sempre vem do catálogo)
   async detalhado() {
-    const cat = [...(await catalogo()), PERFUME];
+    const cat = [...(await catalogoTodos()), PERFUME];
     const linhas = this.ler()
       .map((i) => ({ ...i, produto: cat.find((p) => p.id === i.id) }))
       .filter((i) => i.produto);

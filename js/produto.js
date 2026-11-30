@@ -1,5 +1,5 @@
 // Página de um produto: foto grande, tamanhos, quantidade e "adicionar à sacola"
-import { iniciar, carrinho, aviso, esc, real, foto, numero, htmlCartao, CATEGORIAS, TIPOS, COLECOES, LOJA } from './loja.js';
+import { catalogoTodos, iniciar, carrinho, aviso, esc, real, foto, numero, htmlCartao, CATEGORIAS, TIPOS, COLECOES, LOJA } from './loja.js';
 
 // Tabelas de medidas (em centímetros) — mostradas conforme o tipo da peça
 const T = (cab, linhas) => `<table class="medidas"><tr>${cab.map((c) => `<th>${c}</th>`).join('')}</tr>${linhas.map((l) => `<tr>${l.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')}</table>`;
@@ -22,8 +22,9 @@ function guiaTamanhos(p) {
 
 const cat = await iniciar();
 const id = new URLSearchParams(location.search).get('id');
-const indice = cat.findIndex((p) => p.id === id);
-const p = cat[indice];
+const todos = await catalogoTodos();
+const indice = Math.max(0, cat.findIndex((p) => p.id === id));
+const p = todos.find((x) => x.id === id);
 const main = document.querySelector('[data-produto]');
 
 if (!p) {

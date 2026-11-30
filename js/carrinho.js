@@ -1,6 +1,7 @@
 // Página da sacola: itens, total, endereço de entrega e o botão que leva
 // pro pagamento no Mercado Pago (via o servidor de checkout na Cloudflare).
 import { iniciar, carrinho, real, htmlItem, htmlFrete, ligarItens, LOJA, aviso, htmlOfertaPerfume, oferta, PERFUME, esc } from './loja.js';
+import { abrirPagamento, encerrar } from './pagamento.js';
 
 await iniciar();
 const itensEl = document.querySelector('[data-itens]');
@@ -36,8 +37,9 @@ function montarEsqueleto() {
       <p class="mono erro-form" data-erro role="alert"></p>
       <button class="btn btn--cheio" type="submit" data-finalizar>Ir para o pagamento <span class="seta">→</span></button>
     </form>
-    <a class="btn btn--claro btn--cheio" href="loja.html">Continuar comprando</a>
-    <p class="mono" style="color:var(--cinza);margin:0">Pagamento seguro pelo Mercado Pago · Pix, cartão ou boleto · Frete zero</p>`;
+    <div data-pagamento hidden></div>
+    <a class="btn btn--claro btn--cheio" href="loja.html" data-continuar>Continuar comprando</a>
+    <p class="mono" style="color:var(--cinza);margin:0">Pagamento seguro aqui mesmo · Pix, cartão ou boleto · Frete zero</p>`;
 
   const f = resumoEl.querySelector('[data-entrega]');
   // máscaras simples
@@ -51,6 +53,7 @@ function montarEsqueleto() {
     f.telefone.value = d.length > 6 ? `(${d.slice(0, 2)}) ${d.slice(2, d.length - 4)}-${d.slice(-4)}` : d.length > 2 ? `(${d.slice(0, 2)}) ${d.slice(2)}` : d;
   });
   f.addEventListener('submit', (e) => { e.preventDefault(); finalizar(f); });
+  f.querySelector('[data-finalizar]').firstChild.textContent = 'Continuar para o pagamento ';
 }
 
 // CEP → endereço (serviço público ViaCEP)
@@ -65,6 +68,15 @@ async function buscarCep(cep, f) {
     if (d.uf) f.uf.value = d.uf;
     f.numero.focus();
   } catch { /* sem internet: a pessoa digita */ }
+}
+
+let pagando = false;
+function voltarParaEntrega() {
+  pagando = false;
+  const area = resumoEl.querySelector('[data-pagamento]');
+  if (area) { area.hidden = true; area.innerHTML = ''; }
+  const f = resumoEl.querySelector('[data-entrega]');
+  if (f) f.hidden = false;
 }
 
 async function finalizar(f) {
@@ -88,23 +100,15 @@ async function finalizar(f) {
   const itens = carrinho.ler().filter((i) => i.id !== PERFUME.id);
   const comPerfume = carrinho.ler().some((i) => i.id === PERFUME.id) && oferta.primeiraCompra();
   const cliente = Object.fromEntries(['nome', 'email', 'telefone', 'cep', 'rua', 'numero', 'complemento', 'bairro', 'cidade', 'uf'].map((k) => [k, f[k].value.trim()]));
-  const botao = f.querySelector('[data-finalizar]');
-  botao.disabled = true; botao.firstChild.textContent = 'Abrindo o pagamento… ';
-  try {
-    const r = await fetch(LOJA.checkoutApi + '/checkout', {
-      method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ itens, perfume: comPerfume, cliente }),
-    });
-    const d = await r.json().catch(() => ({}));
-    if (!r.ok || !d.url) throw new Error(d.erro || 'não deu pra abrir o pagamento');
-    sessionStorage.setItem('hx_ultimo_pedido', d.pedido);
-    location.href = d.url; // página segura do Mercado Pago
-  } catch (e) {
-    erro.textContent = 'Ops: ' + e.message + '. Tente de novo.';
-    botao.disabled = false; botao.firstChild.textContent = 'Ir para o pagamento ';
-  }
+  // troca o formulário de entrega pela etapa de pagamento
+  const area = resumoEl.querySelector('[data-pagamento]');
+  f.hidden = true; area.hidden = false;
+  pagando = true;
+  area.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  abrirPagamento(area, { itens, perfume: comPerfume, cliente, aoVoltar: voltarParaEntrega });
 }
 
+let desenhado = false;
 async function desenhar() {
   const { linhas, subtotal } = await carrinho.detalhado();
   const n = linhas.reduce((s, i) => s + i.qtd, 0);
@@ -116,6 +120,8 @@ async function desenhar() {
   }
   itensEl.innerHTML = linhas.map(htmlItem).join('');
   if (!resumoEl.querySelector('[data-entrega]')) montarEsqueleto();
+  // mudou a sacola durante o pagamento? o total mudou: volta pra entrega
+  if (pagando && desenhado) { encerrar(); voltarParaEntrega(); aviso('Sacola alterada — confirme o pagamento de novo'); }
   resumoEl.querySelector('[data-valores]').innerHTML = `
     ${htmlOfertaPerfume(linhas.some((i) => i.produto.id !== PERFUME.id))}
     ${htmlFrete(subtotal)}
@@ -123,6 +129,7 @@ async function desenhar() {
     <div class="linha-total"><span>Frete</span><span>R$ 0,00 — por nossa conta</span></div>
     <div class="linha-total linha-total--forte" style="border-top:var(--linha);padding-top:12px"><span>Total</span><span>${esc(real(subtotal))}</span></div>
     <div class="mono" style="color:var(--cinza)">Pix, cartão em até ${LOJA.parcelasSemJuros}x ou boleto</div>`;
+  desenhado = true;
 }
 document.addEventListener('carrinho', desenhar);
 desenhar();

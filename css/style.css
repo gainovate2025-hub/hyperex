@@ -538,3 +538,47 @@ input, select, textarea { font: inherit; color: inherit; }
 .pedido__caixa div { display: flex; justify-content: space-between; gap: 16px; padding: 12px 14px; }
 .pedido__caixa div + div { border-top: 1px solid #ddd; }
 .pedido__botoes { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+
+/* ---------- pagamento dentro do site ---------- */
+.pag { display: grid; gap: 12px; border-top: var(--linha); padding-top: 16px; }
+.pag__topo { display: flex; justify-content: space-between; align-items: center; }
+.pag__entrega { color: var(--cinza); font-size: 11px; line-height: 1.5; }
+.pag__status { padding: 10px 12px; background: var(--papel); font-size: 12px; }
+.pag__brick { min-height: 120px; }
+.pag__erro { color: #b00020; margin: 0; padding: 10px 12px; border: 1px solid #b00020; background: #fff5f6; }
+.pag__selo { color: var(--cinza); font-size: 10px; margin: 0; line-height: 1.5; }
+
+/* tela do Pix / boleto */
+.pix { display: grid; gap: 14px; justify-items: center; text-align: center; padding: 24px 18px; background: var(--preto); color: var(--branco); }
+.pix__rotulo { color: var(--ouro); }
+.pix__valor { font-size: 56px; line-height: 1; }
+.pix__qr { width: min(240px, 70%); aspect-ratio: 1; background: #fff; padding: 10px; image-rendering: pixelated; }
+.pix__passos { text-align: left; margin: 0; padding-left: 20px; font-size: 14px; color: #ddd; display: grid; gap: 4px; }
+.pix__copia { display: flex; width: 100%; }
+.pix__copia input { flex: 1; min-width: 0; height: 46px; border: 1px solid #555; border-right: 0; background: #151515; color: #fafafa; padding: 0 10px; font-family: var(--mono); font-size: 12px; }
+.pix__copia button { padding: 0 18px; background: var(--ouro); color: var(--preto); font-family: var(--mono); font-size: 12px; text-transform: uppercase; font-weight: 500; }
+.pix__tempo { color: var(--ouro); margin: 0; }
+.pix__espera { margin: 0; color: #bbb; display: flex; gap: 8px; align-items: center; }
+.pix__ponto { width: 8px; height: 8px; background: var(--ouro); border-radius: 50%; animation: pisca 1.2s infinite; }
+@keyframes pisca { 50% { opacity: .2; } }
+.pix .btn { background: var(--branco); color: var(--preto); border-color: var(--branco); }
+
+/* ---------- escolha da forma de pagamento (desenhada pela loja) ---------- */
+.metodos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.metodo {
+  display: grid; justify-items: center; gap: 4px; padding: 14px 6px 12px;
+  border: 1px solid #d6d6d6; background: var(--branco); color: var(--preto); transition: border-color .15s, background .15s;
+}
+.metodo svg { width: 26px; height: 26px; margin-bottom: 2px; }
+.metodo b { font-family: var(--titulo); font-weight: 400; font-size: 20px; text-transform: uppercase; letter-spacing: .02em; line-height: 1; }
+.metodo small { font-family: var(--mono); font-size: 10px; text-transform: uppercase; color: var(--cinza); letter-spacing: .03em; }
+.metodo:hover { border-color: var(--preto); }
+.metodo[aria-checked="true"] { background: var(--preto); color: var(--branco); border-color: var(--preto); }
+.metodo[aria-checked="true"] small { color: var(--ouro); }
+.metodo-area { min-height: 60px; }
+.metodo-info { display: grid; gap: 12px; }
+.metodo-info p { margin: 0; font-size: 14px; color: #333; }
+.pag__carregando { color: var(--cinza); padding: 12px 0; margin: 0; }
+
+/* atributo hidden sempre esconde, mesmo com display definido na classe */
+[hidden] { display: none !important; }
