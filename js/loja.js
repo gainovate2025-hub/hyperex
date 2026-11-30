@@ -426,7 +426,8 @@ export { bannerCookies };
 // ------------------------------------------------------------ cartão de produto
 export function htmlCartao(p, i) {
   const tamanhoPadrao = (p.tamanhos && p.tamanhos[0]) || 'Único';
-  return `<article class="cartao">
+  const produtoSo = p.tipo === 'tenis' || p.tipo === 'sapatos';
+  return `<article class="cartao${produtoSo ? ' cartao--produto' : ''}">
     <a class="cartao__foto" href="produto.html?id=${encodeURIComponent(p.id)}">
       <img src="${esc(foto(p))}" alt="${esc(p.nome)}" loading="lazy">
       <span class="cartao__num mono">${numero(i)}</span>

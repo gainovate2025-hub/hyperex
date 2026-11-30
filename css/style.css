@@ -598,3 +598,118 @@ input, select, textarea { font: inherit; color: inherit; }
   .whats { height: 48px; padding: 0 12px; right: 14px; bottom: 14px; }
   .whats .mono { display: none; }
 }
+
+/* =====================================================================
+   CELULAR — proporções inspiradas nas grandes lojas de moda:
+   foto grande e do mesmo formato, espaçamento fino e igual,
+   texto pequeno e alinhado, botão de comprar sempre à mão.
+   ===================================================================== */
+@media (max-width: 820px) {
+  :root { --borda-tela: 16px; }
+
+  /* topo: a marca já está no menu, então some o HYPEREX gigante */
+  .capa__marca { display: none; }
+  .capa { border-bottom: 0; }
+  .capa__grade { border-top: 0; margin-top: 0; }
+  .capa__bloco { min-height: 0; padding: 28px 16px 32px; gap: 16px; }
+  .capa__bloco .capa__frase { font-size: 52px; line-height: .9; }
+  .capa__bloco p { font-size: 15px; }
+  .capa__bloco .btn { width: 100%; }
+  /* fotos da capa: 1 grande + 3 pequenas, sem bordas */
+  .capa__grade { display: flex; flex-direction: column; }
+  .capa__fotos { order: -1; grid-template-columns: 1fr 1fr 1fr; gap: 2px; background: var(--branco); }
+  .capa__fotos a { aspect-ratio: 3 / 4; }
+  .capa__fotos a:first-child { grid-column: 1 / -1; aspect-ratio: 4 / 5; }
+  .capa__fotos img { mix-blend-mode: normal; object-position: center top; }
+  .capa__fotos .mono { display: none; }
+  .capa__indice a { padding: 14px 16px; grid-template-columns: 36px 1fr auto; }
+  .capa__indice .largo { font-size: 26px; }
+
+  /* títulos de seção alinhados */
+  .secao__topo { padding: 28px 16px 14px; align-items: baseline; border-bottom: 0; }
+  .secao__topo h2 { font-size: 34px; }
+  .secao__topo .mono { font-size: 11px; }
+
+  /* grade de produtos: sem caixas, foto inteira, 2 colunas */
+  .grade, .lista__corpo .grade { gap: 20px 4px; padding: 0 0 24px; }
+  .grade > *, .grade > *:nth-child(n) { border: 0 !important; }
+  .cartao__foto { aspect-ratio: 4 / 5; background: #f2f2f2; }
+  .cartao__foto img { object-fit: cover; object-position: center top; padding: 0; mix-blend-mode: normal; }
+  .cartao--produto .cartao__foto img { object-fit: contain; padding: 10%; mix-blend-mode: multiply; object-position: center; }
+  .cartao:hover .cartao__foto img { transform: none; }
+  .cartao__num { display: none; }
+  .cartao__selo { top: 8px; left: 8px; right: auto; font-size: 9px; padding: 2px 5px; }
+  .cartao__info { border-top: 0; padding: 8px 6px 0; gap: 2px; }
+  .cartao__nome {
+    font-size: 13px; font-weight: 500; text-transform: none; letter-spacing: 0; line-height: 1.3;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 2.6em;
+  }
+  .cartao__cat { font-size: 10px; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cartao__preco { font-size: 13px; font-weight: 500; margin-top: 4px; }
+  .cartao__preco s { display: inline; margin-right: 6px; font-size: 11px; }
+  .cartao__frete { display: none; }
+
+  /* faixas de coleção mais compactas */
+  .colecao-faixa a { min-height: 0; padding: 24px 16px; gap: 14px; }
+  .colecao-faixa .largo { font-size: 40px; }
+  .natal-capa__texto { padding: 32px 16px; }
+  .natal-capa__titulo { font-size: 64px; }
+  .natal-capa__fotos { grid-template-columns: 1fr 1fr; }
+
+  /* lista */
+  .lista__cabeca { padding: 24px 16px 16px; }
+  .lista__cabeca h1 { font-size: 48px; }
+  .barra-lista { padding: 10px 16px; position: sticky; top: 97px; background: var(--branco); z-index: 5; }
+
+  /* página do produto: foto inteira e botão de comprar fixo embaixo */
+  .produto__foto { aspect-ratio: 4 / 5; background: #f2f2f2; }
+  .produto__foto img { object-fit: cover; object-position: center top; padding: 0; mix-blend-mode: normal; }
+  .produto__foto .mono { display: none; }
+  .produto__info { padding: 20px 16px 8px; }
+  .produto__info h1 { font-size: 30px; margin: 6px 0 12px; }
+  .tamanhos { grid-template-columns: repeat(5, 1fr); }
+  .comprar-linha {
+    position: sticky; bottom: 0; z-index: 20; background: var(--branco);
+    padding: 10px 0 calc(10px + env(safe-area-inset-bottom)); margin: 0 -16px; padding-left: 16px; padding-right: 16px;
+    border-top: 1px solid #e5e5e5;
+  }
+  .pagina-produto .whats { bottom: 92px; }
+
+  /* sacola */
+  .carrinho-pagina .item-carrinho { padding: 16px; gap: 12px; }
+  .carrinho-pagina__resumo { padding: 20px 16px; }
+
+  /* WhatsApp: botão redondo, sem sombra deslocada */
+  .whats { width: 52px; height: 52px; padding: 0; justify-content: center; border-radius: 50%; box-shadow: 0 4px 14px rgba(0,0,0,.25); }
+  .whats:hover { transform: none; box-shadow: 0 4px 14px rgba(0,0,0,.25); }
+  .whats svg { width: 26px; height: 26px; }
+
+  /* rodapé */
+  .rodape__grade > div { padding: 28px 16px; }
+  .rodape__gigante { font-size: 27vw; padding: 16px 16px 0; }
+}
+@media (max-width: 820px) {
+  .tamanhos { grid-template-columns: repeat(auto-fit, minmax(58px, 1fr)); }
+  .aviso-tamanho { min-height: 0; margin-bottom: 8px; }
+  .aviso-tamanho:empty { display: none; }
+  .link-whats { margin: 4px 0 14px; }
+  .comprar-linha { grid-template-columns: 118px 1fr; gap: 8px; }
+  .comprar-linha .quantidade { height: 52px; }
+  .comprar-linha .quantidade button { width: 38px; }
+  .comprar-linha .quantidade output { width: 40px; }
+  .comprar-linha .btn { padding: 0 12px; letter-spacing: .04em; white-space: nowrap; font-size: 12px; }
+  .pagina-produto .whats { bottom: 100px; right: 12px; width: 46px; height: 46px; }
+  .migalha { font-size: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 10px 16px; }
+  .produto__info > .mono:first-child { font-size: 10px; }
+}
+@media (max-width: 820px) {
+  .natal-capa__texto { padding: 32px 16px 28px; gap: 16px; }
+  .natal-capa__texto > .mono { font-size: 10px; line-height: 1.5; }
+  .natal-capa__titulo { font-size: 60px; line-height: .88; }
+  .natal-capa__texto p { font-size: 15px; }
+  .natal-capa .btn { width: 100%; }
+  .natal-capa__fotos { gap: 2px; background: var(--natal); padding: 0 0 2px; }
+  .natal-capa__fotos a { aspect-ratio: 4 / 5; border: 0; background: #f2f2f2; }
+  .natal-capa__fotos img { object-fit: cover; object-position: center top; padding: 0; mix-blend-mode: normal; }
+  .colecao-faixa a > div p { font-size: 15px; }
+}

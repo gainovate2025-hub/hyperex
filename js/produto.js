@@ -21,6 +21,7 @@ function guiaTamanhos(p) {
 }
 
 const cat = await iniciar();
+document.body.classList.add('pagina-produto');
 const id = new URLSearchParams(location.search).get('id');
 const todos = await catalogoTodos();
 const indice = Math.max(0, cat.findIndex((p) => p.id === id));
