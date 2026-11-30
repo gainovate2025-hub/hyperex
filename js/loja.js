@@ -14,8 +14,8 @@ export const LOJA = {
   // endereço do servidor de checkout (Cloudflare). Vazio = pagamento desligado.
   checkoutApi: 'https://hyperex-checkout.hyperex.workers.dev',
   // chave PÚBLICA do Mercado Pago (pode ficar no site, não é segredo).
-  // Hoje: chave de TESTE. Pra vender de verdade, troque pela Public Key de produção.
-  mpPublicKey: 'APP_USR-21ee6fef-d8db-458a-9d62-5ff85e4efe2a',
+  // Chave PÚBLICA de PRODUÇÃO (conta do Brayan).
+  mpPublicKey: 'APP_USR-a3938b61-823c-4c70-bef9-3efe8271f7f0',
   email: 'brayandiasdeoliveira350@gmail.com',
 };
 
