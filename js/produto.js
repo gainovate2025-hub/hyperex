@@ -46,7 +46,7 @@ if (!p) {
         <span class="mono">${p.marca ? esc(p.marca) + ' / ' : ''}${p.colecao && COLECOES[p.colecao] && p.colecao !== 'marcas' ? esc(COLECOES[p.colecao].nome) + ' / ' : ''}${esc(CATEGORIAS[p.categoria])} / ${esc(TIPOS[p.tipo])}</span>
         <h1 class="largo">${esc(p.nome)}</h1>
         <div class="produto__preco">${real(p.preco)} ${p.precoAntigo > p.preco ? `<s>${real(p.precoAntigo)}</s>` : ''}</div>
-        <div class="produto__parcela mono">ou ${LOJA.parcelasSemJuros}x de ${real(parcela)} sem juros</div>
+        <div class="produto__parcela mono">Pix, boleto ou até ${LOJA.parcelasSemJuros}x no cartão</div>
         <div class="selo-frete"><span class="mono">Frete R$ 0,00</span><span>Você paga a peça. A entrega é com a gente — pra qualquer CEP.</span></div>
         <div class="linha-tamanho"><span class="mono">Tamanho</span><button class="link-remover" data-abrir-guia>Guia de medidas</button></div>
         <div class="tamanhos" role="group" aria-label="Escolha o tamanho">

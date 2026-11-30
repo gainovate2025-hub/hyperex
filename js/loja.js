@@ -11,6 +11,8 @@ export const LOJA = {
   freteGratisAcima: 0,
   parcelasSemJuros: 6,
   whatsapp: '', // coloque aqui o número com DDD, ex: '5511999999999'
+  // endereço do servidor de checkout (Cloudflare). Vazio = pagamento desligado.
+  checkoutApi: 'https://hyperex-checkout.hyperex.workers.dev',
   email: 'brayandiasdeoliveira350@gmail.com',
 };
 
@@ -200,8 +202,8 @@ function montarTopo(cat) {
   const atual = (cond) => (cond ? 'aria-current="page"' : '');
 
   const frasesFaixa = TEMA_NATAL
-    ? `<span>🎄 Coleção de Natal & Réveillon no ar</span><span>Frete zero. Qualquer CEP. Qualquer valor.</span><span>Presente? Troca garantida até janeiro</span><span>Até ${LOJA.parcelasSemJuros}x sem juros</span><span>Compra 100% segura</span>`
-    : `<span>Frete zero. Qualquer CEP. Qualquer valor.</span><span>Até ${LOJA.parcelasSemJuros}x sem juros</span><span>Troca grátis em 30 dias</span><span>Compra 100% segura</span><span>Coleção 01 — disponível agora</span>`;
+    ? `<span>🎄 Coleção de Natal & Réveillon no ar</span><span>Frete zero. Qualquer CEP. Qualquer valor.</span><span>Presente? Troca garantida até janeiro</span><span>Pix, boleto ou até ${LOJA.parcelasSemJuros}x no cartão</span><span>Compra 100% segura</span>`
+    : `<span>Frete zero. Qualquer CEP. Qualquer valor.</span><span>Pix, boleto ou até ${LOJA.parcelasSemJuros}x no cartão</span><span>Troca grátis em 30 dias</span><span>Compra 100% segura</span><span>Coleção 01 — disponível agora</span>`;
 
   const topo = document.createElement('header');
   topo.className = 'topo';

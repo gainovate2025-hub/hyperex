@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self'; connect-src 'self' https://viacep.com.br https://hyperex-checkout.hyperex.workers.dev; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a0a0a">
+<meta name="robots" content="noindex">
+<title>Seu pedido — HYPEREX</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="img/icone.svg" type="image/svg+xml">
+</head>
+<body>
+<main class="pedido" data-pedido>
+  <span class="mono">Seu pedido</span>
+  <h1 class="largo" data-titulo>Conferindo…</h1>
+  <p data-texto>Estamos confirmando o pagamento com o Mercado Pago.</p>
+  <div class="pedido__caixa mono" data-caixa hidden></div>
+  <div class="pedido__botoes">
+    <a class="btn" href="loja.html">Continuar comprando <span class="seta">→</span></a>
+    <a class="btn btn--claro" href="carrinho.html" data-voltar hidden>Voltar pra sacola</a>
+  </div>
+</main>
+<script type="module" src="js/pedido.js"></script>
+</body>
+</html>

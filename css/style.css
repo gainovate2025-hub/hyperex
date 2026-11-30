@@ -519,3 +519,22 @@ input, select, textarea { font: inherit; color: inherit; }
 @keyframes chacoalha { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
 .item-carrinho--perfume .item-carrinho__foto img { object-fit: cover; padding: 0; mix-blend-mode: normal; }
 
+
+/* ---------- formulário de entrega (sacola) ---------- */
+.entrega { display: grid; gap: 10px; border-top: var(--linha); padding-top: 16px; margin-top: 4px; }
+.entrega__2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.entrega__3 { display: grid; grid-template-columns: 1fr 1fr 76px; gap: 10px; }
+.entrega .campo input, .entrega .campo select { width: 100%; min-width: 0; }
+.entrega .campo input:focus, .entrega .campo select:focus { outline: 2px solid var(--preto); outline-offset: -2px; }
+.entrega label small { text-transform: none; color: var(--cinza); }
+.erro-form { color: #b00020; min-height: 16px; margin: 0; }
+@media (max-width: 420px) { .entrega__2, .entrega__3 { grid-template-columns: 1fr; } }
+
+/* ---------- página do pedido ---------- */
+.pedido { min-height: 60vh; padding: 56px var(--borda-tela) 80px; border-bottom: var(--linha); display: grid; gap: 16px; align-content: start; max-width: 760px; }
+.pedido h1 { font-size: clamp(48px, 9vw, 120px); margin: 0; }
+.pedido p { margin: 0; font-size: 17px; max-width: 52ch; }
+.pedido__caixa { border: var(--linha); }
+.pedido__caixa div { display: flex; justify-content: space-between; gap: 16px; padding: 12px 14px; }
+.pedido__caixa div + div { border-top: 1px solid #ddd; }
+.pedido__botoes { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
