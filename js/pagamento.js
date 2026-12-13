@@ -153,7 +153,7 @@ export async function abrirPagamento(area, { itens, perfume, cliente, aoVoltar }
             visual: { hideFormTitle: true, style: { theme: 'default', customVariables: VARS } },
           },
           callbacks: {
-            onReady: () => {},
+            onReady: () => metodoArea.querySelector('.pag__carregando')?.remove(),
             onError: (err) => { if (err && err.type === 'critical') mostrarReserva(resultado, itens, perfume, cliente); },
             onSubmit: (formData) => pagar(pedido, formData, area, resultado),
           },
