@@ -19,7 +19,13 @@
   <span class="mono">Seu pedido</span>
   <h1 class="largo" data-titulo>Conferindo…</h1>
   <p data-texto>Estamos confirmando o pagamento com o Mercado Pago.</p>
+  <ol class="etapas" data-entrega-etapas aria-label="Etapas da entrega" hidden></ol>
   <div class="pedido__caixa mono" data-caixa hidden></div>
+  <form class="pedido__busca" data-busca hidden>
+    <label class="mono" for="num-pedido">Número do pedido</label>
+    <div class="pedido__linha"><input id="num-pedido" name="numero" required maxlength="20" placeholder="HX..." autocomplete="off" autocapitalize="characters"><button class="btn" type="submit">Ver pedido</button></div>
+    <div class="pedido__meus" data-meus></div>
+  </form>
   <div class="pedido__botoes">
     <a class="btn" href="loja.html">Continuar comprando <span class="seta">→</span></a>
     <a class="btn btn--claro" href="carrinho.html" data-voltar hidden>Voltar pra sacola</a>

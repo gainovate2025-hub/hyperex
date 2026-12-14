@@ -266,7 +266,7 @@ function montarRodape() {
         <a href="${linkCat('', 'tenis')}">Tênis</a><a href="${linkCat('', '', 'old-money')}">Old Money</a><a href="${linkCat('', '', 'street')}">Streetwear</a><a href="${linkCat('', '', 'natal')}">Natal & Réveillon</a>
       </div>
       <div><h4 class="mono">Ajuda</h4>
-        <a href="trocas.html">Trocas e devoluções</a><a href="carrinho.html">Minha sacola</a>
+        <a href="pedido.html?acompanhar">Acompanhar pedido</a><a href="trocas.html">Trocas e devoluções</a><a href="carrinho.html">Minha sacola</a>
         ${LOJA.whatsapp ? `<a href="${linkWhats()}" target="_blank" rel="noopener noreferrer">WhatsApp ${LOJA.whatsappTexto}</a>` : ''}
         <a href="mailto:${LOJA.email}">${LOJA.email}</a>
       </div>
@@ -445,6 +445,14 @@ export function htmlCartao(p, i) {
 }
 
 // ------------------------------------------------------------ inicia tudo
+// Rastreio: aceita um link (https://...) ou um código dos Correios (AA123456789BR).
+// Outros códigos aparecem na tela pra copiar, só que sem botão.
+export function linkRastreio(codigo) {
+  const c = String(codigo || '').trim();
+  if (/^https:\/\/\S+$/i.test(c)) { try { return new URL(c).href; } catch { return ''; } }
+  if (/^[A-Z]{2}\d{9}[A-Z]{2}$/i.test(c)) return 'https://rastreamento.correios.com.br/app/index.php?objetos=' + c.toUpperCase();
+  return '';
+}
 // link do WhatsApp com uma mensagem pronta
 export function linkWhats(msg = 'Olá! Vim pelo site da HYPEREX e tenho uma dúvida.') {
   return `https://wa.me/${LOJA.whatsapp}?text=${encodeURIComponent(msg)}`;

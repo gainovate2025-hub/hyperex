@@ -713,3 +713,21 @@ input, select, textarea { font: inherit; color: inherit; }
   .natal-capa__fotos img { object-fit: cover; object-position: center top; padding: 0; mix-blend-mode: normal; }
   .colecao-faixa a > div p { font-size: 15px; }
 }
+
+/* acompanhar pedido */
+.etapas { list-style: none; margin: 8px 0; padding: 0; display: grid; }
+.etapas[hidden], .pedido__busca[hidden] { display: none; }
+.etapas li { position: relative; padding: 0 0 26px 34px; color: var(--cinza); font-size: 17px; line-height: 20px; }
+.etapas li:last-child { padding-bottom: 0; }
+.etapas li::before { content: ''; position: absolute; left: 0; top: 1px; width: 18px; height: 18px; box-sizing: border-box; border: 2px solid #c8c8c8; border-radius: 50%; background: var(--branco); z-index: 1; }
+.etapas li::after { content: ''; position: absolute; left: 8px; top: 18px; bottom: -2px; width: 2px; background: #c8c8c8; }
+.etapas li:last-child::after { display: none; }
+.etapas .feita, .etapas .atual { color: var(--preto); }
+.etapas .feita::before { background: var(--preto); border-color: var(--preto); }
+.etapas .feita::after { background: var(--preto); }
+.etapas .atual { font-weight: 700; }
+.etapas .atual::before { border: 5px solid var(--preto); }
+.pedido__busca { display: grid; gap: 8px; }
+.pedido__linha { display: flex; }
+.pedido__linha input { flex: 1; min-width: 0; height: 52px; border: var(--linha); border-right: 0; padding: 0 14px; font-family: var(--mono); font-size: 16px; text-transform: uppercase; background: var(--branco); }
+.pedido__meus { display: grid; gap: 8px; margin-top: 12px; justify-items: start; }
