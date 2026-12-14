@@ -173,6 +173,28 @@ const ICONE = {
   fechar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m5 5 14 14M19 5 5 19"/></svg>',
 };
 
+// ------------------------------------------------------------ pedidos feitos neste aparelho
+// guarda só o número do pedido, nenhum dado pessoal
+const CHAVE_MEUS = 'hx_meus_pedidos';
+export const meusPedidos = () => { try { const l = JSON.parse(localStorage.getItem(CHAVE_MEUS) || '[]'); return Array.isArray(l) ? l : []; } catch { return []; } };
+export const lembrarPedido = (n) => localStorage.setItem(CHAVE_MEUS, JSON.stringify([n, ...meusPedidos().filter((x) => x !== n)].slice(0, 10)));
+
+// quem já comprou vê, ao entrar na loja, em que etapa o pedido está (some depois de entregue)
+const FRASE_ETAPA = { preparando: 'Preparando', caminho: 'A caminho do seu endereço', chegando: 'Chegando' };
+async function mostrarMeuPedido() {
+  const meus = meusPedidos().slice(0, 5);
+  if (!meus.length || !LOJA.checkoutApi || /pedido\.html|carrinho\.html/.test(location.pathname)) return;
+  const lidos = await Promise.all(meus.map((n) => fetch(`${LOJA.checkoutApi}/pedido?id=${encodeURIComponent(n)}`).then((r) => (r.ok ? r.json() : null)).catch(() => null)));
+  const andando = lidos.filter((p) => p && FRASE_ETAPA[p.etapa]);
+  if (!andando.length) return;
+  const p = andando[0];
+  const a = document.createElement('a');
+  a.className = 'meu-pedido';
+  a.href = andando.length > 1 ? 'pedido.html?acompanhar' : 'pedido.html?id=' + encodeURIComponent(p.id);
+  a.innerHTML = `<span>${andando.length > 1 ? `Seus ${andando.length} pedidos` : 'Seu pedido'}: <b>${andando.length > 1 ? 'em andamento' : FRASE_ETAPA[p.etapa]}</b></span><span class="meu-pedido__ver">Ver onde está →</span>`;
+  document.querySelector('.topo').after(a);
+}
+
 // ------------------------------------------------------------ topo e rodapé
 function linkCat(cat, tipo, col, marca) {
   const q = new URLSearchParams();
@@ -221,6 +243,7 @@ function montarTopo(cat) {
     <div class="topo__barra">
       <button class="icone-btn btn-menu" aria-label="Abrir menu" aria-expanded="false">${ICONE.menu}</button>
       <ul class="topo__nav">
+        <li class="so-menu"><a class="topo__link" href="pedido.html?acompanhar">Meu pedido</a></li>
         <li><a class="topo__link" href="${linkCat('feminino')}" ${atual(q.get('cat') === 'feminino' && !q.get('col'))}>Feminino</a><div class="mega">${megaF}</div></li>
         <li><a class="topo__link" href="${linkCat('masculino')}" ${atual(q.get('cat') === 'masculino' && !q.get('col'))}>Masculino</a><div class="mega">${megaM}</div></li>
         <li><a class="topo__link" href="${linkCat('', 'tenis')}" ${atual(q.get('tipo') === 'tenis' && !q.get('cat'))}>Tênis</a><div class="mega">${megaT}</div></li>
@@ -230,6 +253,7 @@ function montarTopo(cat) {
       </ul>
       <a class="topo__marca" href="index.html" aria-label="${LOJA.nome} — início">${LOJA.nome}<sup>®</sup></a>
       <div class="topo__acoes">
+        <a class="icone-btn fora-menu" href="pedido.html?acompanhar">Meu pedido</a>
         <a class="icone-btn" href="loja.html#busca" aria-label="Buscar">${ICONE.busca}</a>
         <button class="icone-btn" data-abrir-carrinho aria-label="Abrir sacola">
           ${ICONE.sacola}<span class="contador" data-contador>0</span>
@@ -477,6 +501,7 @@ export async function iniciar() {
   montarTopo(cat);
   montarRodape();
   montarGaveta();
+  mostrarMeuPedido();
   atualizarContador();
   document.addEventListener('carrinho', atualizarContador);
   // botão "+ Sacola" rápido nos cartões

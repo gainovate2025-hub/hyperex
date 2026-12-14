@@ -1,7 +1,7 @@
 // Página de volta do Mercado Pago: mostra se o pedido foi pago.
 // O status vem do servidor de checkout (que confere direto no Mercado Pago),
 // nunca só do endereço da página — assim ninguém "finge" um pagamento.
-import { iniciar, LOJA, real, esc, carrinho, linkWhats } from './loja.js';
+import { iniciar, LOJA, real, esc, carrinho, linkWhats, meusPedidos, lembrarPedido } from './loja.js';
 
 await iniciar();
 const q = new URLSearchParams(location.search);
@@ -9,11 +9,6 @@ const acompanhar = q.has('acompanhar'); // veio pelo link "Acompanhar pedido" do
 const id = (q.get('external_reference') || q.get('id') || (acompanhar ? '' : sessionStorage.getItem('hx_ultimo_pedido')) || '').trim().toUpperCase();
 const $ = (s) => document.querySelector(s);
 $('[data-whats]').href = linkWhats(id ? `Olá! Tenho uma dúvida sobre o meu pedido ${id}.` : undefined);
-
-// os números dos pedidos feitos neste aparelho (só o número, nenhum dado pessoal)
-const CHAVE_MEUS = 'hx_meus_pedidos';
-const meusPedidos = () => { try { const l = JSON.parse(localStorage.getItem(CHAVE_MEUS) || '[]'); return Array.isArray(l) ? l : []; } catch { return []; } };
-const lembrar = (n) => localStorage.setItem(CHAVE_MEUS, JSON.stringify([n, ...meusPedidos().filter((x) => x !== n)].slice(0, 10)));
 
 // tela pra digitar o número do pedido
 function mostrarBusca(titulo, texto) {
@@ -53,7 +48,7 @@ function mostrar(p) {
   const [titulo, texto] = TITULO_ETAPA[p.etapa] || TEXTOS[p.status] || ['Status: ' + p.status, 'Qualquer dúvida, fale com a gente: ' + LOJA.email];
   $('[data-titulo]').textContent = titulo;
   $('[data-texto]').textContent = texto;
-  lembrar(p.id);
+  lembrarPedido(p.id);
   mostrarEntrega(p);
   const caixa = $('[data-caixa]');
   caixa.hidden = false;

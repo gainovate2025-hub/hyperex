@@ -731,3 +731,9 @@ input, select, textarea { font: inherit; color: inherit; }
 .pedido__linha { display: flex; }
 .pedido__linha input { flex: 1; min-width: 0; height: 52px; border: var(--linha); border-right: 0; padding: 0 14px; font-family: var(--mono); font-size: 16px; text-transform: uppercase; background: var(--branco); }
 .pedido__meus { display: grid; gap: 8px; margin-top: 12px; justify-items: start; }
+
+/* ---------- pedido em andamento, logo abaixo do topo ---------- */
+.so-menu { display: none; }
+.meu-pedido { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 20px; min-height: 48px; padding: 10px var(--borda-tela); background: var(--preto); color: var(--branco); font-size: 15px; }
+.meu-pedido__ver { font-family: var(--mono); font-size: 12px; text-transform: uppercase; text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 1180px) { .so-menu { display: block; } .fora-menu { display: none; } }

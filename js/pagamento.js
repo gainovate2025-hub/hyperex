@@ -6,7 +6,7 @@
 //    — os números do cartão vão direto e criptografados pro Mercado Pago
 // 3. o servidor cobra e devolve: aprovado / Pix (QR Code) / boleto / recusado
 // =====================================================================
-import { LOJA, real, esc, aviso } from './loja.js';
+import { LOJA, real, esc, aviso, lembrarPedido } from './loja.js';
 
 let brick = null;
 let consulta = null;
@@ -92,6 +92,7 @@ export async function abrirPagamento(area, { itens, perfume, cliente, aoVoltar }
     return;
   }
   sessionStorage.setItem('hx_ultimo_pedido', pedido.pedido);
+  lembrarPedido(pedido.pedido); // mesmo que feche a página antes de voltar do pagamento
   status.innerHTML = `Pedido <b>${esc(pedido.pedido)}</b> · Total <b>${esc(real(pedido.total))}</b>`;
   const nome = cliente.nome.split(' ');
   const pagador = { email: pedido.email, first_name: nome[0], last_name: nome.slice(1).join(' ') || nome[0] };
@@ -250,6 +251,6 @@ function mostrarReserva(resultado, itens, perfume, cliente) {
     e.target.disabled = true;
     const r = await fetch(LOJA.checkoutApi + '/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ itens, perfume, cliente }) });
     const d = await r.json().catch(() => ({}));
-    if (d.url) { sessionStorage.setItem('hx_ultimo_pedido', d.pedido); location.href = d.url; } else { e.target.disabled = false; aviso(d.erro || 'erro'); }
+    if (d.url) { sessionStorage.setItem('hx_ultimo_pedido', d.pedido); lembrarPedido(d.pedido); location.href = d.url; } else { e.target.disabled = false; aviso(d.erro || 'erro'); }
   };
 }
