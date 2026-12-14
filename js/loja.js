@@ -17,6 +17,8 @@ export const LOJA = {
   // chave PÚBLICA do Mercado Pago (pode ficar no site, não é segredo).
   // Chave PÚBLICA de PRODUÇÃO (conta do Brayan).
   mpPublicKey: 'APP_USR-a3938b61-823c-4c70-bef9-3efe8271f7f0',
+  // "Entrar com Google": ID do cliente OAuth (público, pode ficar no site). Vazio = botão escondido.
+  googleClientId: '989224911590-58lq20g92lidmq237eio0rj9cq460oan.apps.googleusercontent.com',
   email: 'brayandiasdeoliveira350@gmail.com',
 };
 
@@ -179,13 +181,42 @@ const CHAVE_MEUS = 'hx_meus_pedidos';
 export const meusPedidos = () => { try { const l = JSON.parse(localStorage.getItem(CHAVE_MEUS) || '[]'); return Array.isArray(l) ? l : []; } catch { return []; } };
 export const lembrarPedido = (n) => localStorage.setItem(CHAVE_MEUS, JSON.stringify([n, ...meusPedidos().filter((x) => x !== n)].slice(0, 10)));
 
+// conta do cliente (entrou com o Google). No aparelho fica só um passe, sem senha nem e-mail
+const CHAVE_CONTA = 'hx_conta';
+async function pedirConta(caminho, corpo = {}) {
+  const passe = localStorage.getItem(CHAVE_CONTA);
+  const r = await fetch(LOJA.checkoutApi + caminho, { method: 'POST', headers: { 'Content-Type': 'application/json', ...(passe ? { Authorization: 'Bearer ' + passe } : {}) }, body: JSON.stringify(corpo) });
+  const d = await r.json().catch(() => ({}));
+  if (r.status === 401 && caminho !== '/conta/entrar') localStorage.removeItem(CHAVE_CONTA); // passe vencido
+  if (!r.ok) throw new Error(d.erro || 'erro');
+  return d;
+}
+export const conta = {
+  ligada: () => !!(LOJA.googleClientId && LOJA.checkoutApi),
+  dentro: () => !!localStorage.getItem(CHAVE_CONTA),
+  async entrar(credencial) { localStorage.setItem(CHAVE_CONTA, (await pedirConta('/conta/entrar', { credencial })).token); },
+  async sair() { // limpa tudo deste aparelho (os pedidos continuam salvos na conta)
+    await pedirConta('/conta/sair').catch(() => {});
+    [CHAVE_CONTA, CHAVE_MEUS].forEach((k) => localStorage.removeItem(k));
+    sessionStorage.removeItem('hx_ultimo_pedido');
+  },
+};
+
+// todos os pedidos da pessoa: da conta Google, ou só os deste aparelho se não entrou
+export async function lerPedidos() {
+  if (conta.ligada() && conta.dentro()) {
+    try { return await pedirConta('/conta/pedidos', { pedidos: meusPedidos() }); } catch { /* sem conta: segue com o aparelho */ }
+  }
+  const lidos = await Promise.all(meusPedidos().map((n) => fetch(`${LOJA.checkoutApi}/pedido?id=${encodeURIComponent(n)}`).then((r) => (r.ok ? r.json() : null)).catch(() => null)));
+  return { email: '', pedidos: lidos.filter(Boolean) };
+}
+
 // quem já comprou vê, ao entrar na loja, em que etapa o pedido está (some depois de entregue)
 const FRASE_ETAPA = { preparando: 'Preparando', caminho: 'A caminho do seu endereço', chegando: 'Chegando' };
 async function mostrarMeuPedido() {
-  const meus = meusPedidos().slice(0, 5);
-  if (!meus.length || !LOJA.checkoutApi || /pedido\.html|carrinho\.html/.test(location.pathname)) return;
-  const lidos = await Promise.all(meus.map((n) => fetch(`${LOJA.checkoutApi}/pedido?id=${encodeURIComponent(n)}`).then((r) => (r.ok ? r.json() : null)).catch(() => null)));
-  const andando = lidos.filter((p) => p && FRASE_ETAPA[p.etapa]);
+  if (!LOJA.checkoutApi || (!meusPedidos().length && !conta.dentro()) || /pedido\.html|carrinho\.html/.test(location.pathname)) return;
+  const { pedidos: lidos } = await lerPedidos();
+  const andando = lidos.filter((p) => FRASE_ETAPA[p.etapa]);
   if (!andando.length) return;
   const p = andando[0];
   const a = document.createElement('a');
@@ -243,7 +274,7 @@ function montarTopo(cat) {
     <div class="topo__barra">
       <button class="icone-btn btn-menu" aria-label="Abrir menu" aria-expanded="false">${ICONE.menu}</button>
       <ul class="topo__nav">
-        <li class="so-menu"><a class="topo__link" href="pedido.html?acompanhar">Meu pedido</a></li>
+        <li class="so-menu"><a class="topo__link" href="pedido.html?acompanhar">Meus pedidos</a></li>
         <li><a class="topo__link" href="${linkCat('feminino')}" ${atual(q.get('cat') === 'feminino' && !q.get('col'))}>Feminino</a><div class="mega">${megaF}</div></li>
         <li><a class="topo__link" href="${linkCat('masculino')}" ${atual(q.get('cat') === 'masculino' && !q.get('col'))}>Masculino</a><div class="mega">${megaM}</div></li>
         <li><a class="topo__link" href="${linkCat('', 'tenis')}" ${atual(q.get('tipo') === 'tenis' && !q.get('cat'))}>Tênis</a><div class="mega">${megaT}</div></li>
@@ -253,7 +284,7 @@ function montarTopo(cat) {
       </ul>
       <a class="topo__marca" href="index.html" aria-label="${LOJA.nome} — início">${LOJA.nome}<sup>®</sup></a>
       <div class="topo__acoes">
-        <a class="icone-btn fora-menu" href="pedido.html?acompanhar">Meu pedido</a>
+        <a class="icone-btn fora-menu" href="pedido.html?acompanhar">Meus pedidos</a>
         <a class="icone-btn" href="loja.html#busca" aria-label="Buscar">${ICONE.busca}</a>
         <button class="icone-btn" data-abrir-carrinho aria-label="Abrir sacola">
           ${ICONE.sacola}<span class="contador" data-contador>0</span>
@@ -290,7 +321,7 @@ function montarRodape() {
         <a href="${linkCat('', 'tenis')}">Tênis</a><a href="${linkCat('', '', 'old-money')}">Old Money</a><a href="${linkCat('', '', 'street')}">Streetwear</a><a href="${linkCat('', '', 'natal')}">Natal & Réveillon</a>
       </div>
       <div><h4 class="mono">Ajuda</h4>
-        <a href="pedido.html?acompanhar">Acompanhar pedido</a><a href="trocas.html">Trocas e devoluções</a><a href="carrinho.html">Minha sacola</a>
+        <a href="pedido.html?acompanhar">Meus pedidos</a><a href="trocas.html">Trocas e devoluções</a><a href="carrinho.html">Minha sacola</a>
         ${LOJA.whatsapp ? `<a href="${linkWhats()}" target="_blank" rel="noopener noreferrer">WhatsApp ${LOJA.whatsappTexto}</a>` : ''}
         <a href="mailto:${LOJA.email}">${LOJA.email}</a>
       </div>

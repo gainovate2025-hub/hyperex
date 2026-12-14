@@ -730,10 +730,24 @@ input, select, textarea { font: inherit; color: inherit; }
 .pedido__busca { display: grid; gap: 8px; }
 .pedido__linha { display: flex; }
 .pedido__linha input { flex: 1; min-width: 0; height: 52px; border: var(--linha); border-right: 0; padding: 0 14px; font-family: var(--mono); font-size: 16px; text-transform: uppercase; background: var(--branco); }
-.pedido__meus { display: grid; gap: 8px; margin-top: 12px; justify-items: start; }
 
 /* ---------- pedido em andamento, logo abaixo do topo ---------- */
 .so-menu { display: none; }
 .meu-pedido { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 20px; min-height: 48px; padding: 10px var(--borda-tela); background: var(--preto); color: var(--branco); font-size: 15px; }
 .meu-pedido__ver { font-family: var(--mono); font-size: 12px; text-transform: uppercase; text-decoration: underline; text-underline-offset: 4px; }
 @media (max-width: 1180px) { .so-menu { display: block; } .fora-menu { display: none; } }
+
+/* ---------- conta Google e histórico de compras ---------- */
+.conta[hidden], .historico[hidden] { display: none; }
+.conta { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 20px; padding: 16px; border: var(--linha); overflow-wrap: anywhere; }
+.conta p { margin: 0; flex-basis: 100%; }
+.conta__aviso:empty { display: none; }
+.conta .link-remover { min-height: 40px; }
+.historico { display: grid; }
+.historico h2 { font-size: 30px; margin: 8px 0 12px; }
+.historico p { margin: 0; }
+.compra { display: grid; grid-template-columns: 72px 1fr auto; gap: 14px; align-items: start; padding: 14px 0; border-top: 1px solid #ddd; }
+.compra img { width: 72px; height: 90px; object-fit: cover; }
+.compra__info { display: grid; gap: 4px; font-size: 15px; min-width: 0; overflow-wrap: anywhere; }
+.compra__info .mono { font-size: 12px; color: var(--cinza); }
+.compra:hover .compra__info b { text-decoration: underline; text-underline-offset: 4px; }
