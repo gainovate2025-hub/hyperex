@@ -63,7 +63,7 @@ if (!p) {
         <div class="sanfona">
           <details open><summary class="mono">Detalhes</summary><p>${esc(p.descricao || 'Peça selecionada pela curadoria HYPEREX. Modelagem confortável e acabamento caprichado.')}</p></details>
           <details data-guia><summary class="mono">Guia de medidas</summary>${guiaTamanhos(p)}</details>
-          <details><summary class="mono">Entrega</summary><p>Do nosso estoque até a sua porta sem custo de envio. Vale pra qualquer CEP do Brasil e pra qualquer valor — uma camiseta ou dez. O prazo aparece ao fechar o pedido.</p></details>
+          <details><summary class="mono">Entrega</summary><p>Frete grátis pra todo o Brasil.</p></details>
           <details><summary class="mono">Trocas</summary><p>Você tem 30 dias pra trocar e 7 dias pra desistir da compra (direito de arrependimento). <a href="trocas.html" style="text-decoration:underline">Ver regras</a>.</p></details>
           <details><summary class="mono">Compra segura</summary><p>Conexão criptografada (HTTPS) e seus dados tratados conforme a LGPD. <a href="seguranca.html" style="text-decoration:underline">Saiba mais</a>.</p></details>
         </div>
